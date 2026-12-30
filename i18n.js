@@ -1,0 +1,473 @@
+/* ==========================================================
+   نجم الملاعب 3D / Najm Al-Malaeb 3D — i18n (AR / EN)
+   Developer: Hamiti
+   ========================================================== */
+window.GAME = window.GAME || {};
+
+(function (G) {
+  'use strict';
+
+  const STRINGS = {
+    ar: {
+      pageTitle: 'نجم الملاعب 3D — تطوير Hamiti',
+      titleBadge: 'كرة قدم ثلاثية الأبعاد · منظور الشخص الثالث',
+      logoMain: 'نجم الملاعب',
+      titleSub: 'صمّم نجمك الخاص، اختر ناديك، راوغ بمهارات احترافية، وتوّج بأكبر البطولات!',
+      continueBtn: 'متابعة المسيرة',
+      newCareerBtn: 'ابدأ مسيرتك الجديدة',
+      quickMatchBtn: 'مباراة سريعة',
+      featCustom: '👤 تخصيص كامل للاعب',
+      featCups: '🏆 3 بطولات بنظام خروج المغلوب',
+      featSkills: '⚡ مهارات مراوغة احترافية',
+      featUpgrade: '📈 تطوير القدرات بالنقاط',
+      devByLabel: 'تطوير وتصميم:',
+
+      creatorTitle: 'تخصيص النجم',
+      creatorSub: 'عدّل شكل لاعبك واسمه ومركزه قبل الدخول للملعب',
+      playerNameLabel: 'اسم اللاعب',
+      playerNamePlaceholder: 'مثل: طارق النجم',
+      shirtNumLabel: 'رقم القميص',
+      positionLabel: 'المركز داخل الملعب',
+      buildLabel: 'البنية والطول',
+      skinLabel: 'لون البشرة',
+      hairStyleLabel: 'تسريحة الشعر',
+      hairColorLabel: 'لون الشعر',
+      eyeColorLabel: 'لون العيون',
+      beardLabel: 'اللحية',
+      bootsLabel: 'لون الحذاء الرياضي',
+      accessoryLabel: 'إكسسوار',
+      celebrationLabel: 'الاحتفالية عند التسجيل',
+      randomBtn: '🎲 عشوائي',
+      backBtn: 'رجوع',
+      creatorNextBtn: 'التالي: اختيار الفريق ←',
+      creatorSaveHubBtn: 'حفظ التعديلات والعودة ✓',
+      dragRotateHint: 'اسحب لتدوير اللاعب ↻',
+      camBody: 'جسم كامل',
+      camFace: 'تقريب للوجه',
+      camBack: 'عرض الرقم',
+
+      teamTitle: 'اختر فريقك',
+      teamSub: 'كل فريق يمتلك أطقم وهوية وأسلوب لعب مميز',
+      teamHint: 'معاينة طقم الفريق على لاعبك · اسحب للتدوير ↻',
+      teamBackBtn: '← تعديل اللاعب',
+      teamConfirmBtn: 'تأكيد الفريق والدخول للبطولة ✓',
+      kitColorsTitle: 'ألوان الطقم',
+
+      statPoints: 'نقاط التطوير',
+      statTrophies: 'الكؤوس',
+      statWins: 'انتصارات',
+      statGoals: 'أهداف',
+      navTournaments: '🏆 البطولات',
+      navUpgrades: '📈 التطوير والمهارات',
+      navTrophies: '🥇 خزنة الكؤوس',
+      navCustomize: '👤 تعديل اللاعب',
+      navTeam: '🛡️ تغيير الفريق',
+      navQuick: '⚽ مباراة ودية',
+
+      tourHeader: 'اختر البطولة',
+      tourSub: 'نظام خروج المغلوب: ربع النهائي ← نصف النهائي ← النهائي',
+      durationLabel: 'مدة المباراة:',
+      dur90: 'دقيقة ونصف',
+      dur120: 'دقيقتان',
+      dur180: '3 دقائق',
+      wonTimes: 'تُوّجت ×{n}',
+      difficulty: 'الصعوبة:',
+      finalPrize: 'جائزة النهائي:',
+      goalRewardLabel: 'هدف:',
+      resetBracket: 'إعادة البطولة',
+      playNowBtn: 'العب المباراة الآن ⚽',
+      newCupBtn: 'بطولة جديدة ↺',
+      retryCupBtn: 'إعادة المحاولة ↺',
+      bracketChampSub: '🎉 ألف مبروك! أنت بطل هذه البطولة! يمكنك إعادة خوضها لمزيد من النقاط.',
+      bracketElimSub: 'خرجت من هذه البطولة — طوّر لاعبك وأعد المحاولة!',
+      bracketNextSub: 'الدور القادم: {round} ضد {opp} (مكافأة الفوز: +{pts} نقطة)',
+      roundQF: 'ربع النهائي',
+      roundSF: 'نصف النهائي',
+      roundFinal: 'النهائي الكبير',
+      waitingTeam: 'بانتظار المتأهل',
+      championLabel: '🏆 البطل:',
+
+      upgCoreTitle: 'تطوير القدرات الأساسية',
+      upgCoreSub: 'استخدم نقاطك المكتسبة من الفوز والأهداف والمراوغات',
+      pointsAvail: '✨ {n} نقطة متاحة',
+      upgSkillTitle: 'مهارات المراوغة الخاصة',
+      upgSkillSub: 'افتح المهارات وطوّرها لزيادة مدة إرباك المدافعين والسرعة',
+      upgBtn: 'تطوير ({n})',
+      unlockBtn: 'فتح ({n})',
+      upgradeSkillBtn: 'ترقية ({n})',
+      maxedBtn: 'مكتمل ✓',
+
+      trophyTitle: 'خزنة الكؤوس وسجل المسيرة',
+      trophySub: 'إنجازاتك وإحصائياتك طوال مسيرتك',
+      trophyWonText: 'تُوّجت بها {n} مرة!',
+      trophyNotYet: 'لم تُحقَّق بعد',
+      cStatMatches: 'مباريات',
+      cStatWins: 'انتصارات',
+      cStatGoals: 'أهداف',
+      cStatDribbles: 'مراوغات ناجحة',
+
+      hudPause: '⏸ إيقاف',
+      hudMuteTitle: 'كتم/تشغيل الصوت',
+      hudCamTitle: 'تبديل زاوية الكاميرا (V)',
+      camPlayer: '🎥 منظور اللاعب',
+      camAttack: '🎥 منظور هجومي',
+      camWide: '🎥 منظور تكتيكي',
+      camPlayerName: 'منظور اللاعب',
+      camAttackName: 'منظور هجومي',
+      camWideName: 'منظور تكتيكي',
+      shotPower: 'قوة التسديدة',
+      stamina: 'اللياقة',
+      khMove: 'حركة',
+      khSprint: 'سرعة',
+      khShoot: 'تسديد',
+      khPass: 'تمريرة / طلب',
+      khTackle: 'قطع كرة',
+      khCam: 'الكاميرا',
+      touchToggle: '📱 لمس',
+      touchToggleTitle: 'إظهار/إخفاء أزرار اللمس',
+      tShoot: 'تسديد',
+      tPass: 'تمريرة',
+      tCall: 'طلب الكرة',
+      tSprint: 'سرعة',
+      tTackle: 'قطع',
+      rotateHint: '📱 أدر الهاتف أفقياً لأفضل تجربة لعب!',
+      rotateOk: 'حسناً',
+      friendlyMatch: 'مباراة ودية',
+      friendlyMatchFull: 'مباراة ودية سريعة',
+      kickoffSub: 'ركلة البداية!',
+
+      stateHasBall: 'الكرة معك! راوغ بـ Q/E/R/C أو سدد بـ Space',
+      stateMateBall: 'الكرة مع {name} — اضغط F لطلب الكرة!',
+      stateOppBall: 'اضغط G لقطع الكرة والانطلاق بالهجمة!',
+      stateLooseBall: 'انطلق نحو الكرة!',
+
+      calloutPass: 'تمريرة إلى {name}!',
+      calloutCallPass: 'طلب الكرة! ✓',
+      calloutTackleWin: 'قطع كرة رائع! 🛡️',
+      calloutSkillLocked: '🔒 افتح مهارة {name} من شاشة التطوير!',
+      calloutGetCloser: 'اقترب من الكرة لاستخدام المهارة!',
+      calloutDribbleMulti: '🔥 مراوغة مذهلة! تجاوزت {n} مدافعين',
+      calloutDribbleSingle: '✨ {name}! مراوغة ناجحة',
+      calloutBrokeDef: '🔥 كسرت الدفاع بـ {name}!',
+      calloutGkSave: '🧤 تصدٍ رائع من الحارس!',
+      calloutDispossessed: '⚠️ انتُزعت الكرة! استخدم Q/E/R/C للمراوغة',
+      calloutGoalKick: 'ركلة ركنية / مرمى',
+      calloutThrowIn: 'رمية تماس',
+
+      bannerGoldenTitle: 'الهدف الذهبي!',
+      bannerGoldenKicker: 'التعادل عند النهاية!',
+      bannerGoldenSub: 'أول هدف يحسم المباراة فوراً',
+      bannerGoalTitle: 'هدف رائع!!!',
+      bannerGoldenGoalKicker: 'الهدف الذهبي القاتل!',
+      bannerOppGoalTitle: 'هدف للخصم',
+      bannerScorer: 'سجّله: {name}',
+
+      pauseTitle: 'المباراة متوقفة',
+      pauseSub: 'استرح قليلاً ثم أكمل الإثارة',
+      pauseResume: 'متابعة المباراة',
+      pauseRestart: 'إعادة المباراة',
+      pauseExit: 'العودة للقائمة الرئيسية',
+      legendMove: 'أو الأسهم: تحريك سلس',
+      legendSprint: 'انطلاقة سريعة',
+      legendShoot: '/ نقر يسار: شحن وتسديد',
+      legendPass: '/ نقر يمين: تمريرة أو طلب الكرة',
+      legendTackle: 'تدخل وقطع الكرة',
+      legendSkills: 'أو 1-4: مهارات المراوغة',
+      legendCam: 'تبديل زاوية الكاميرا',
+
+      resWinBadge: 'فوز مستحق!',
+      resLossBadge: 'هزيمة',
+      resChampBadge: '🏆 بطل الكأس!',
+      resChampTitle: 'تُوّجت بلقب {cup}!',
+      resWinTitle: 'أداء رائع يا نجم!',
+      resLossTitle: 'حاول مجدداً بعد تطوير لاعبك!',
+      rStatGoals: 'أهداف',
+      rStatDribbles: 'مراوغات',
+      rStatShots: 'تسديدات',
+      rStatTackles: 'قطع كرة',
+      rewardsTitle: 'مكافأة نقاط التطوير',
+      rewardsTotal: 'الإجمالي المكتسب',
+      ptsUnit: '+{n} نقطة',
+      rwRoundWin: 'فوز في {round}',
+      rwFriendlyWin: 'فوز في مباراة ودية',
+      rwParticipate: 'مشاركة واجتهاد',
+      rwGoals: 'أهدافك ({n})',
+      rwDribbles: 'مراوغات ناجحة ({n})',
+      rwAssists: 'تمريرات حاسمة ({n})',
+      rwCleanSheet: 'شباك نظيفة',
+      resBtnHub: 'تطوير اللاعب والعودة',
+      resBtnNext: 'المباراة التالية ←',
+      resBtnCups: 'العودة للبطولات',
+      resBtnTrophies: '🥇 خزنة الكؤوس',
+      resBtnAgain: 'مباراة أخرى',
+
+      toastMuted: 'تم كتم الصوت',
+      toastUnmuted: 'تم تفعيل الصوت',
+      toastWelcomeTeam: 'أهلاً بك في {team}!',
+      toastBracketReset: 'تم إعادة إنشاء قرعة البطولة',
+      toastAttrUp: 'تم تطوير {name} إلى المستوى {lvl}!',
+      toastSkillUnlock: 'تم فتح مهارة {name}! اضغط {key} في المباراة',
+      toastSkillUp: 'تمت ترقية {name} للمستوى {lvl}!',
+      defaultPlayerName: 'طارق النجم',
+      shortDefaultName: 'نجم'
+    },
+
+    en: {
+      pageTitle: 'Najm Al-Malaeb 3D — Developed by Hamiti',
+      titleBadge: '3D Third-Person Football Experience',
+      logoMain: 'Pitch Star',
+      titleSub: 'Customize your own star, pick your club, dribble past defenders with pro skill moves, and conquer major cups!',
+      continueBtn: 'Continue Career',
+      newCareerBtn: 'Start New Career',
+      quickMatchBtn: 'Quick Match',
+      featCustom: '👤 Full Player Creator',
+      featCups: '🏆 3 Knockout Tournaments',
+      featSkills: '⚡ Pro Dribbling Skills',
+      featUpgrade: '📈 Upgrade Stats with Points',
+      devByLabel: 'Developed by:',
+
+      creatorTitle: 'Player Creator',
+      creatorSub: 'Style your player’s face, kit number, and position before kickoff',
+      playerNameLabel: 'Player Name',
+      playerNamePlaceholder: 'e.g. Tariq Star',
+      shirtNumLabel: 'Shirt #',
+      positionLabel: 'Field Position',
+      buildLabel: 'Height & Build',
+      skinLabel: 'Skin Tone',
+      hairStyleLabel: 'Hairstyle',
+      hairColorLabel: 'Hair Color',
+      eyeColorLabel: 'Eye Color',
+      beardLabel: 'Facial Hair',
+      bootsLabel: 'Cleat Color',
+      accessoryLabel: 'Accessory',
+      celebrationLabel: 'Goal Celebration',
+      randomBtn: '🎲 Random',
+      backBtn: 'Back',
+      creatorNextBtn: 'Next: Choose Team →',
+      creatorSaveHubBtn: 'Save Changes & Return ✓',
+      dragRotateHint: 'Drag to rotate player ↻',
+      camBody: 'Full Body',
+      camFace: 'Close-Up Face',
+      camBack: 'Back Number',
+
+      teamTitle: 'Choose Your Club',
+      teamSub: 'Each team has unique kits, crest, ratings, and playstyle',
+      teamHint: 'Live 3D kit preview · Drag to rotate ↻',
+      teamBackBtn: '← Edit Player',
+      teamConfirmBtn: 'Confirm Team & Enter Cup ✓',
+      kitColorsTitle: 'Kit Colors',
+
+      statPoints: 'Skill Points',
+      statTrophies: 'Trophies',
+      statWins: 'Wins',
+      statGoals: 'Goals',
+      navTournaments: '🏆 Tournaments',
+      navUpgrades: '📈 Upgrades & Skills',
+      navTrophies: '🥇 Trophy Case',
+      navCustomize: '👤 Edit Player',
+      navTeam: '🛡️ Change Team',
+      navQuick: '⚽ Friendly Match',
+
+      tourHeader: 'Select Tournament',
+      tourSub: 'Knockout format: Quarterfinal → Semifinal → Final',
+      durationLabel: 'Match Length:',
+      dur90: '1.5 Min',
+      dur120: '2 Min',
+      dur180: '3 Min',
+      wonTimes: 'Won ×{n}',
+      difficulty: 'Difficulty:',
+      finalPrize: 'Final Prize:',
+      goalRewardLabel: 'Goal:',
+      resetBracket: 'Reset Cup',
+      playNowBtn: 'Play Match Now ⚽',
+      newCupBtn: 'New Cup ↺',
+      retryCupBtn: 'Try Again ↺',
+      bracketChampSub: '🎉 Congratulations! You won this cup! Replay anytime for extra points.',
+      bracketElimSub: 'Knocked out — upgrade your star and try again!',
+      bracketNextSub: 'Next Round: {round} vs {opp} (Win Reward: +{pts} pts)',
+      roundQF: 'Quarterfinal',
+      roundSF: 'Semifinal',
+      roundFinal: 'Grand Final',
+      waitingTeam: 'TBD',
+      championLabel: '🏆 Champion:',
+
+      upgCoreTitle: 'Core Attribute Upgrades',
+      upgCoreSub: 'Spend points earned from wins, goals, and successful dribbles',
+      pointsAvail: '✨ {n} pts available',
+      upgSkillTitle: 'Dribbling Skill Moves',
+      upgSkillSub: 'Unlock and upgrade moves for wider stun radius & speed bursts',
+      upgBtn: 'Upgrade ({n})',
+      unlockBtn: 'Unlock ({n})',
+      upgradeSkillBtn: 'Level Up ({n})',
+      maxedBtn: 'MAXED ✓',
+
+      trophyTitle: 'Trophy Case & Career Stats',
+      trophySub: 'Your silverware and career totals',
+      trophyWonText: 'Won {n} time(s)!',
+      trophyNotYet: 'Not won yet',
+      cStatMatches: 'Matches',
+      cStatWins: 'Wins',
+      cStatGoals: 'Goals',
+      cStatDribbles: 'Dribbles Won',
+
+      hudPause: '⏸ Pause',
+      hudMuteTitle: 'Mute/Unmute Audio',
+      hudCamTitle: 'Switch Camera (V)',
+      camPlayer: '🎥 Player Cam',
+      camAttack: '🎥 Attack Cam',
+      camWide: '🎥 Tactical Cam',
+      camPlayerName: 'Player Cam',
+      camAttackName: 'Attack Cam',
+      camWideName: 'Tactical Cam',
+      shotPower: 'Shot Power',
+      stamina: 'Stamina',
+      khMove: 'Move',
+      khSprint: 'Sprint',
+      khShoot: 'Shoot',
+      khPass: 'Pass / Call',
+      khTackle: 'Tackle',
+      khCam: 'Camera',
+      touchToggle: '📱 Touch',
+      touchToggleTitle: 'Show/Hide Touch Controls',
+      tShoot: 'SHOOT',
+      tPass: 'PASS',
+      tCall: 'CALL',
+      tSprint: 'SPRINT',
+      tTackle: 'TACKLE',
+      rotateHint: '📱 Rotate your phone sideways for the best view!',
+      rotateOk: 'OK',
+      friendlyMatch: 'Friendly',
+      friendlyMatchFull: 'Quick Friendly Match',
+      kickoffSub: 'Kickoff!',
+
+      stateHasBall: 'You have the ball! Dribble (Q/E/R/C) or Shoot (Space)',
+      stateMateBall: '{name} has the ball — press F to call for a pass!',
+      stateOppBall: 'Press G to tackle and win the ball back!',
+      stateLooseBall: 'Sprint to the ball!',
+
+      calloutPass: 'Pass to {name}!',
+      calloutCallPass: 'Called for pass! ✓',
+      calloutTackleWin: 'Clean tackle! 🛡️',
+      calloutSkillLocked: '🔒 Unlock {name} in Upgrades!',
+      calloutGetCloser: 'Get closer to the ball to use skill!',
+      calloutDribbleMulti: '🔥 Insane dribble! Beat {n} defenders',
+      calloutDribbleSingle: '✨ {name}! Defender beaten',
+      calloutBrokeDef: '🔥 Ankles broken with {name}!',
+      calloutGkSave: '🧤 Great save by the keeper!',
+      calloutDispossessed: '⚠️ Dispossessed! Use Q/E/R/C to dribble',
+      calloutGoalKick: 'Corner / Goal Kick',
+      calloutThrowIn: 'Throw-in',
+
+      bannerGoldenTitle: 'GOLDEN GOAL!',
+      bannerGoldenKicker: 'Level at Full-Time!',
+      bannerGoldenSub: 'Next goal wins instantly',
+      bannerGoalTitle: 'GOAL!!!',
+      bannerGoldenGoalKicker: 'Winning Golden Goal!',
+      bannerOppGoalTitle: 'OPPONENT GOAL',
+      bannerScorer: 'Scorer: {name}',
+
+      pauseTitle: 'Match Paused',
+      pauseSub: 'Catch your breath and jump back in',
+      pauseResume: 'Resume Match',
+      pauseRestart: 'Restart Match',
+      pauseExit: 'Return to Menu',
+      legendMove: 'or Arrows: smooth movement',
+      legendSprint: 'Sprint burst',
+      legendShoot: '/ Left Click: charge & shoot',
+      legendPass: '/ Right Click: pass or call pass',
+      legendTackle: 'Slide tackle & steal',
+      legendSkills: 'or 1-4: dribbling skills',
+      legendCam: 'Switch camera angle',
+
+      resWinBadge: 'VICTORY!',
+      resLossBadge: 'DEFEAT',
+      resChampBadge: '🏆 CHAMPION!',
+      resChampTitle: 'You won the {cup}!',
+      resWinTitle: 'Brilliant performance!',
+      resLossTitle: 'Upgrade your star and try again!',
+      rStatGoals: 'Goals',
+      rStatDribbles: 'Dribbles',
+      rStatShots: 'Shots',
+      rStatTackles: 'Tackles',
+      rewardsTitle: 'Upgrade Points Reward',
+      rewardsTotal: 'Total Earned',
+      ptsUnit: '+{n} pts',
+      rwRoundWin: 'Won {round}',
+      rwFriendlyWin: 'Friendly Match Win',
+      rwParticipate: 'Match Participation',
+      rwGoals: 'Your Goals ({n})',
+      rwDribbles: 'Dribbles Won ({n})',
+      rwAssists: 'Assists ({n})',
+      rwCleanSheet: 'Clean Sheet',
+      resBtnHub: 'Upgrade & Return',
+      resBtnNext: 'Next Match →',
+      resBtnCups: 'Back to Cups',
+      resBtnTrophies: '🥇 Trophy Case',
+      resBtnAgain: 'Play Again',
+
+      toastMuted: 'Audio muted',
+      toastUnmuted: 'Audio enabled',
+      toastWelcomeTeam: 'Welcome to {team}!',
+      toastBracketReset: 'Tournament bracket reset',
+      toastAttrUp: '{name} upgraded to Lv {lvl}!',
+      toastSkillUnlock: '{name} unlocked! Press {key} in-match',
+      toastSkillUp: '{name} upgraded to Lv {lvl}!',
+      defaultPlayerName: 'Tariq Star',
+      shortDefaultName: 'Star'
+    }
+  };
+
+  let currentLang = 'ar';
+
+  function getLang() {
+    return currentLang;
+  }
+
+  function setLang(lang) {
+    currentLang = lang === 'en' ? 'en' : 'ar';
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('pageTitle');
+    applyStaticDOM();
+  }
+
+  function t(key, vars) {
+    const dict = STRINGS[currentLang] || STRINGS.ar;
+    let str = dict[key] != null ? dict[key] : (STRINGS.ar[key] != null ? STRINGS.ar[key] : key);
+    if (vars) {
+      Object.keys(vars).forEach(k => {
+        str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), String(vars[k]));
+      });
+    }
+    return str;
+  }
+
+  function pick(obj, arField, enField) {
+    if (!obj) return '';
+    return currentLang === 'en' ? (obj[enField] || obj[arField] || '') : (obj[arField] || '');
+  }
+
+  function applyStaticDOM() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      el.title = t(el.dataset.i18nTitle);
+    });
+    document.querySelectorAll('.lang-toggle .lang-opt').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === currentLang);
+    });
+  }
+
+  G.i18n = {
+    STRINGS,
+    getLang,
+    setLang,
+    t,
+    pick,
+    applyStaticDOM
+  };
+})(window.GAME);
