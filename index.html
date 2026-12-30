@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#071310" />
+  <title>نجم الملاعب 3D — تطوير Hamiti</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Fullscreen 3D Viewport -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Subtle cinematic vignette -->
+  <div id="vignette"></div>
+
+  <!-- Top notification toast -->
+  <div id="toast-container"></div>
+
+  <!-- ===================== TITLE SCREEN ===================== -->
+  <section id="screen-title" class="screen active">
+    <div class="title-top-controls">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-opt active" data-lang="ar">AR</button>
+        <button class="lang-opt" data-lang="en">EN</button>
+      </div>
+      <button id="btn-title-mute" class="icon-fab-inline" data-i18n-title="hudMuteTitle" title="كتم/تشغيل الصوت">🔊</button>
+    </div>
+
+    <div class="title-hero">
+      <div class="title-badge" data-i18n="titleBadge">كرة قدم ثلاثية الأبعاد · منظور الشخص الثالث</div>
+      <h1 class="game-logo"><span class="logo-text" data-i18n="logoMain">نجم الملاعب</span> <span class="logo-3d">3D</span></h1>
+      <p class="title-sub" data-i18n="titleSub">
+        صمّم نجمك الخاص، اختر ناديك، راوغ بمهارات احترافية، وتوّج بأكبر البطولات!
+      </p>
+      <div class="title-actions">
+        <button id="btn-continue" class="btn btn-primary btn-lg hidden">
+          <span class="btn-icon">▶</span> <span data-i18n="continueBtn">متابعة المسيرة</span>
+        </button>
+        <button id="btn-new-career" class="btn btn-primary btn-lg">
+          <span class="btn-icon">★</span> <span data-i18n="newCareerBtn">ابدأ مسيرتك الجديدة</span>
+        </button>
+        <button id="btn-quick-match" class="btn btn-secondary btn-lg">
+          <span class="btn-icon">⚽</span> <span data-i18n="quickMatchBtn">مباراة سريعة</span>
+        </button>
+      </div>
+      <div class="title-features">
+        <div class="feat-chip" data-i18n="featCustom">👤 تخصيص كامل للاعب</div>
+        <div class="feat-chip" data-i18n="featCups">🏆 3 بطولات بنظام خروج المغلوب</div>
+        <div class="feat-chip" data-i18n="featSkills">⚡ مهارات مراوغة احترافية</div>
+        <div class="feat-chip" data-i18n="featUpgrade">📈 تطوير القدرات بالنقاط</div>
+      </div>
+
+      <div class="dev-badge">
+        <span class="dev-dot"></span>
+        <span data-i18n="devByLabel">تطوير وتصميم:</span>
+        <strong>Hamiti</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CHARACTER CREATOR SCREEN ===================== -->
+  <section id="screen-creator" class="screen">
+    <div class="creator-layout">
+      <aside class="glass-panel creator-panel">
+        <div class="panel-header">
+          <div>
+            <h2 data-i18n="creatorTitle">تخصيص النجم</h2>
+            <p class="muted" data-i18n="creatorSub">عدّل شكل لاعبك واسمه ومركزه قبل الدخول للملعب</p>
+          </div>
+          <span id="creator-ovr" class="ovr-pill">70 OVR</span>
+        </div>
+
+        <div class="creator-scroll">
+          <div class="form-row-2">
+            <label class="field">
+              <span data-i18n="playerNameLabel">اسم اللاعب</span>
+              <input id="input-player-name" type="text" maxlength="16" data-i18n-placeholder="playerNamePlaceholder" placeholder="مثل: طارق النجم" />
+            </label>
+            <label class="field field-num">
+              <span data-i18n="shirtNumLabel">رقم القميص</span>
+              <input id="input-player-number" type="number" min="1" max="99" value="10" />
+            </label>
+          </div>
+
+          <div class="field">
+            <span data-i18n="positionLabel">المركز داخل الملعب</span>
+            <div id="picker-position" class="segmented"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="buildLabel">البنية والطول</span>
+            <div id="picker-build" class="segmented"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="skinLabel">لون البشرة</span>
+            <div id="picker-skin" class="swatch-row"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="hairStyleLabel">تسريحة الشعر</span>
+            <div id="picker-hair-style" class="chip-grid"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="hairColorLabel">لون الشعر</span>
+            <div id="picker-hair-color" class="swatch-row"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="eyeColorLabel">لون العيون</span>
+            <div id="picker-eye-color" class="swatch-row"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="beardLabel">اللحية</span>
+            <div id="picker-beard" class="chip-grid"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="bootsLabel">لون الحذاء الرياضي</span>
+            <div id="picker-boots" class="swatch-row"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="accessoryLabel">إكسسوار</span>
+            <div id="picker-accessory" class="chip-grid"></div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="celebrationLabel">الاحتفالية عند التسجيل</span>
+            <div id="picker-celebration" class="chip-grid"></div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button id="btn-creator-random" class="btn btn-ghost" data-i18n="randomBtn">🎲 عشوائي</button>
+          <button id="btn-creator-back" class="btn btn-secondary" data-i18n="backBtn">رجوع</button>
+          <button id="btn-creator-next" class="btn btn-primary" data-i18n="creatorNextBtn">التالي: اختيار الفريق ←</button>
+        </div>
+      </aside>
+
+      <div class="showcase-area">
+        <div class="showcase-hint" data-i18n="dragRotateHint">اسحب لتدوير اللاعب ↻</div>
+        <div class="showcase-cam-btns">
+          <button id="btn-cam-body" class="chip-btn active" data-i18n="camBody">جسم كامل</button>
+          <button id="btn-cam-face" class="chip-btn" data-i18n="camFace">تقريب للوجه</button>
+          <button id="btn-cam-back" class="chip-btn" data-i18n="camBack">عرض الرقم</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TEAM SELECTION SCREEN ===================== -->
+  <section id="screen-team" class="screen">
+    <div class="creator-layout">
+      <aside class="glass-panel team-panel">
+        <div class="panel-header">
+          <div>
+            <h2 data-i18n="teamTitle">اختر فريقك</h2>
+            <p class="muted" data-i18n="teamSub">كل فريق يمتلك أطقم وهوية وأسلوب لعب مميز</p>
+          </div>
+        </div>
+
+        <div id="team-grid" class="team-grid"></div>
+        <div id="team-detail" class="team-detail-card"></div>
+
+        <div class="panel-footer">
+          <button id="btn-team-back" class="btn btn-secondary" data-i18n="teamBackBtn">← تعديل اللاعب</button>
+          <button id="btn-team-confirm" class="btn btn-primary btn-lg" data-i18n="teamConfirmBtn">تأكيد الفريق والدخول للبطولة ✓</button>
+        </div>
+      </aside>
+
+      <div class="showcase-area">
+        <div class="showcase-hint" data-i18n="teamHint">معاينة طقم الفريق على لاعبك · اسحب للتدوير ↻</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CAREER / TOURNAMENT HUB ===================== -->
+  <section id="screen-hub" class="screen">
+    <header class="hub-topbar glass-bar">
+      <div class="hub-player-chip">
+        <div id="hub-crest" class="mini-crest"></div>
+        <div>
+          <div class="hub-name-row">
+            <strong id="hub-player-name">نجم</strong>
+            <span id="hub-player-pos" class="tag-pos">مهاجم</span>
+            <span id="hub-ovr" class="ovr-pill sm">70</span>
+          </div>
+          <div id="hub-team-name" class="muted sm">نسور الرياض</div>
+        </div>
+      </div>
+
+      <div class="hub-stats-row">
+        <div class="stat-pill gold">
+          <span class="label" data-i18n="statPoints">نقاط التطوير</span>
+          <strong id="hub-points">0</strong>
+        </div>
+        <div class="stat-pill emerald">
+          <span class="label" data-i18n="statTrophies">الكؤوس</span>
+          <strong id="hub-trophies">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="label" data-i18n="statWins">انتصارات</span>
+          <strong id="hub-wins">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="label" data-i18n="statGoals">أهداف</span>
+          <strong id="hub-goals">0</strong>
+        </div>
+        <div class="lang-toggle compact" role="group" aria-label="Language">
+          <button class="lang-opt active" data-lang="ar">AR</button>
+          <button class="lang-opt" data-lang="en">EN</button>
+        </div>
+        <button id="btn-hub-mute" class="icon-btn" data-i18n-title="hudMuteTitle" title="الصوت">🔊</button>
+      </div>
+    </header>
+
+    <div class="hub-body">
+      <nav class="hub-nav">
+        <button class="nav-tab active" data-tab="tournaments" data-i18n="navTournaments">🏆 البطولات</button>
+        <button class="nav-tab" data-tab="upgrades" data-i18n="navUpgrades">📈 التطوير والمهارات</button>
+        <button class="nav-tab" data-tab="trophies" data-i18n="navTrophies">🥇 خزنة الكؤوس</button>
+        <div class="nav-spacer"></div>
+        <button id="btn-hub-customize" class="nav-tab ghost" data-i18n="navCustomize">👤 تعديل اللاعب</button>
+        <button id="btn-hub-team" class="nav-tab ghost" data-i18n="navTeam">🛡️ تغيير الفريق</button>
+        <button id="btn-hub-quick" class="nav-tab ghost" data-i18n="navQuick">⚽ مباراة ودية</button>
+        <div class="nav-credit">
+          <span data-i18n="devByLabel">تطوير وتصميم:</span>
+          <strong>Hamiti</strong>
+        </div>
+      </nav>
+
+      <!-- Tournaments Tab -->
+      <div id="tab-tournaments" class="hub-tab active">
+        <div class="glass-panel hub-card">
+          <div class="panel-header compact">
+            <div>
+              <h2 data-i18n="tourHeader">اختر البطولة</h2>
+              <p class="muted" data-i18n="tourSub">نظام خروج المغلوب: ربع النهائي ← نصف النهائي ← النهائي</p>
+            </div>
+            <div class="duration-select">
+              <span class="muted sm" data-i18n="durationLabel">مدة المباراة:</span>
+              <select id="select-duration">
+                <option value="90" data-i18n="dur90">دقيقة ونصف</option>
+                <option value="120" selected data-i18n="dur120">دقيقتان</option>
+                <option value="180" data-i18n="dur180">3 دقائق</option>
+              </select>
+            </div>
+          </div>
+          <div id="tournament-list" class="tournament-cards"></div>
+        </div>
+
+        <div id="active-bracket-card" class="glass-panel hub-card bracket-card">
+          <div class="panel-header compact">
+            <div>
+              <h3 id="bracket-title">مسار البطولة</h3>
+              <p id="bracket-subtitle" class="muted"></p>
+            </div>
+            <div class="bracket-cta">
+              <button id="btn-reset-bracket" class="btn btn-ghost sm" data-i18n="resetBracket">إعادة البطولة</button>
+              <button id="btn-play-match" class="btn btn-primary btn-lg" data-i18n="playNowBtn">العب المباراة الآن ⚽</button>
+            </div>
+          </div>
+          <div id="bracket-view" class="bracket-tree"></div>
+        </div>
+      </div>
+
+      <!-- Upgrades Tab -->
+      <div id="tab-upgrades" class="hub-tab">
+        <div class="upgrades-grid">
+          <div class="glass-panel hub-card">
+            <div class="panel-header compact">
+              <div>
+                <h2 data-i18n="upgCoreTitle">تطوير القدرات الأساسية</h2>
+                <p class="muted" data-i18n="upgCoreSub">استخدم نقاطك المكتسبة من الفوز والأهداف والمراوغات</p>
+              </div>
+              <div id="upg-points-banner" class="points-banner">✨ <span id="upg-points">0</span></div>
+            </div>
+            <div id="attr-upgrade-list" class="upgrade-list"></div>
+          </div>
+
+          <div class="glass-panel hub-card">
+            <div class="panel-header compact">
+              <div>
+                <h2 data-i18n="upgSkillTitle">مهارات المراوغة الخاصة</h2>
+                <p class="muted" data-i18n="upgSkillSub">افتح المهارات وطوّرها لزيادة مدة إرباك المدافعين والسرعة</p>
+              </div>
+            </div>
+            <div id="skill-upgrade-list" class="upgrade-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trophies Tab -->
+      <div id="tab-trophies" class="hub-tab">
+        <div class="glass-panel hub-card">
+          <div class="panel-header compact">
+            <div>
+              <h2 data-i18n="trophyTitle">خزنة الكؤوس وسجل المسيرة</h2>
+              <p class="muted" data-i18n="trophySub">إنجازاتك وإحصائياتك طوال مسيرتك</p>
+            </div>
+          </div>
+          <div id="trophy-shelf" class="trophy-shelf"></div>
+          <div id="career-stats-grid" class="career-stats-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MATCH HUD ===================== -->
+  <section id="screen-hud" class="screen hud-layer">
+    <div class="scoreboard">
+      <div class="sb-round" id="hud-round">ربع النهائي</div>
+      <div class="sb-main">
+        <div class="sb-team home">
+          <span class="sb-swatch" id="hud-home-color"></span>
+          <span class="sb-code" id="hud-home-code">نسور</span>
+        </div>
+        <div class="sb-score">
+          <span id="hud-home-score">0</span>
+          <span class="sb-sep">-</span>
+          <span id="hud-away-score">0</span>
+        </div>
+        <div class="sb-team away">
+          <span class="sb-code" id="hud-away-code">أسود</span>
+          <span class="sb-swatch" id="hud-away-color"></span>
+        </div>
+        <div class="sb-clock" id="hud-clock">00'</div>
+      </div>
+    </div>
+
+    <div class="radar-box">
+      <canvas id="radar-canvas" width="184" height="118"></canvas>
+    </div>
+
+    <div class="hud-top-actions">
+      <button id="btn-hud-pause" class="hud-mini-btn" data-i18n="hudPause">⏸ إيقاف</button>
+      <button id="btn-hud-cam" class="hud-mini-btn" data-i18n-title="hudCamTitle">🎥 منظور اللاعب</button>
+      <button id="btn-hud-touch" class="hud-mini-btn" data-i18n="touchToggle" data-i18n-title="touchToggleTitle">📱 لمس</button>
+      <button id="btn-hud-mute" class="hud-mini-btn" data-i18n-title="hudMuteTitle">🔊</button>
+    </div>
+
+    <!-- Dismissible portrait-phone hint -->
+    <div id="rotate-hint" class="rotate-hint hidden">
+      <span data-i18n="rotateHint">📱 أدر الهاتف أفقياً لأفضل تجربة لعب!</span>
+      <button id="btn-rotate-ok" class="rotate-ok-btn" data-i18n="rotateOk">حسناً</button>
+    </div>
+
+    <div id="match-banner" class="match-banner hidden">
+      <div id="banner-kicker" class="banner-kicker"></div>
+      <div id="banner-title" class="banner-title"></div>
+      <div id="banner-sub" class="banner-sub"></div>
+    </div>
+
+    <div id="skill-callout" class="skill-callout hidden"></div>
+
+    <div class="hud-skills-dock">
+      <div id="shot-charge-wrap" class="shot-charge hidden">
+        <div class="shot-charge-label" data-i18n="shotPower">قوة التسديدة</div>
+        <div class="shot-charge-track">
+          <div id="shot-charge-fill" class="shot-charge-fill"></div>
+        </div>
+      </div>
+
+      <div class="stamina-wrap">
+        <span class="stamina-label" data-i18n="stamina">اللياقة</span>
+        <div class="stamina-track">
+          <div id="stamina-fill" class="stamina-fill"></div>
+        </div>
+      </div>
+
+      <div id="hud-skill-slots" class="skill-slots"></div>
+    </div>
+
+    <div class="hud-controls-dock">
+      <div class="key-hint"><kbd>WASD</kbd> <span data-i18n="khMove">حركة</span></div>
+      <div class="key-hint"><kbd>Shift</kbd> <span data-i18n="khSprint">سرعة</span></div>
+      <div class="key-hint"><kbd>Space</kbd> <span data-i18n="khShoot">تسديد</span></div>
+      <div class="key-hint"><kbd>F</kbd> <span data-i18n="khPass">تمريرة / طلب</span></div>
+      <div class="key-hint"><kbd>G</kbd> <span data-i18n="khTackle">قطع كرة</span></div>
+      <div class="key-hint"><kbd>V</kbd> <span data-i18n="khCam">الكاميرا</span></div>
+    </div>
+
+    <div id="hud-state-pill" class="hud-state-pill"></div>
+
+    <!-- Mobile Multi-Touch Controls (auto-shown on phones/tablets or via Touch toggle) -->
+    <div id="touch-controls" class="touch-controls hidden">
+      <div id="touch-joystick" class="touch-joystick" aria-label="Move Joystick">
+        <div class="joy-ring">
+          <div id="joy-knob" class="joy-knob"></div>
+        </div>
+      </div>
+
+      <div class="touch-actions-pad">
+        <button id="tbtn-sprint" class="t-btn t-sprint" type="button">
+          <span class="t-ico">⚡</span>
+          <span class="t-lbl" data-i18n="tSprint">سرعة</span>
+        </button>
+        <button id="tbtn-tackle" class="t-btn t-tackle" type="button">
+          <span class="t-ico">🛡️</span>
+          <span class="t-lbl" data-i18n="tTackle">قطع</span>
+        </button>
+        <button id="tbtn-pass" class="t-btn t-pass" type="button">
+          <span class="t-ico">👟</span>
+          <span id="tbtn-pass-lbl" class="t-lbl" data-i18n="tPass">تمريرة</span>
+        </button>
+        <button id="tbtn-shoot" class="t-btn t-shoot" type="button">
+          <span class="t-ico">⚽</span>
+          <span class="t-lbl" data-i18n="tShoot">تسديد</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAUSE OVERLAY ===================== -->
+  <div id="modal-pause" class="modal-backdrop hidden">
+    <div class="glass-panel modal-card">
+      <h2 data-i18n="pauseTitle">المباراة متوقفة</h2>
+      <p class="muted" data-i18n="pauseSub">استرح قليلاً ثم أكمل الإثارة</p>
+
+      <div class="pause-lang-row">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-opt active" data-lang="ar">AR</button>
+          <button class="lang-opt" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="modal-actions-col">
+        <button id="btn-pause-resume" class="btn btn-primary btn-lg" data-i18n="pauseResume">متابعة المباراة</button>
+        <button id="btn-pause-restart" class="btn btn-secondary" data-i18n="pauseRestart">إعادة المباراة</button>
+        <button id="btn-pause-exit" class="btn btn-ghost" data-i18n="pauseExit">العودة للقائمة الرئيسية</button>
+      </div>
+      <div class="controls-legend">
+        <div><kbd>W A S D</kbd> <span data-i18n="legendMove">أو الأسهم: تحريك سلس</span></div>
+        <div><kbd>Shift</kbd>: <span data-i18n="legendSprint">انطلاقة سريعة</span></div>
+        <div><kbd>Space</kbd> <span data-i18n="legendShoot">/ نقر يسار: شحن وتسديد</span></div>
+        <div><kbd>F</kbd> <span data-i18n="legendPass">/ نقر يمين: تمريرة أو طلب الكرة</span></div>
+        <div><kbd>G</kbd>: <span data-i18n="legendTackle">تدخل وقطع الكرة</span></div>
+        <div><kbd>Q / E / R / C</kbd> <span data-i18n="legendSkills">أو 1-4: مهارات المراوغة</span></div>
+        <div><kbd>V</kbd>: <span data-i18n="legendCam">تبديل زاوية الكاميرا</span></div>
+      </div>
+      <div class="dev-badge center sm-gap">
+        <span class="dev-dot"></span>
+        <span data-i18n="devByLabel">تطوير وتصميم:</span>
+        <strong>Hamiti</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== POST-MATCH RESULT OVERLAY ===================== -->
+  <div id="modal-result" class="modal-backdrop hidden">
+    <div class="glass-panel modal-card result-card">
+      <div id="result-badge" class="result-badge win">فوز!</div>
+      <h2 id="result-title">أداء بطولي!</h2>
+
+      <div class="result-scoreboard">
+        <div class="rs-team">
+          <div id="res-home-crest" class="mini-crest lg"></div>
+          <strong id="res-home-name">فريقك</strong>
+        </div>
+        <div class="rs-score">
+          <span id="res-home-score">2</span>
+          <span>-</span>
+          <span id="res-away-score">0</span>
+        </div>
+        <div class="rs-team">
+          <div id="res-away-crest" class="mini-crest lg"></div>
+          <strong id="res-away-name">الخصم</strong>
+        </div>
+      </div>
+
+      <div id="result-stats" class="result-stats-grid"></div>
+
+      <div class="rewards-box">
+        <div class="rewards-title" data-i18n="rewardsTitle">مكافأة نقاط التطوير</div>
+        <div id="result-rewards-list" class="rewards-list"></div>
+        <div class="rewards-total">
+          <span data-i18n="rewardsTotal">الإجمالي المكتسب</span>
+          <strong id="result-points-total">+0</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions-row">
+        <button id="btn-result-hub" class="btn btn-secondary btn-lg" data-i18n="resBtnHub">تطوير اللاعب والعودة</button>
+        <button id="btn-result-next" class="btn btn-primary btn-lg" data-i18n="resBtnNext">المباراة التالية ←</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js (local offline bundle r149) -->
+  <script src="vendor/three.min.js"></script>
+
+  <!-- Game Modules -->
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/meshes.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
